@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phase 10 Puan Hesaplayıcı</title>
+<title>10 Aşama Puan Defteri</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#667a2b">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&display=swap"><style>
 :root{color-scheme:light;--bg:#f4f4e8;--card:#fffffa;--ink:#262a1c;--mut:#555a42;--line:#dee0c8;--acc:#667a2b;--acc2:#e9edcf;--ok:#46661a;--bad:#b4501a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,sans-serif;padding:14px;max-width:560px;margin-inline:auto}
-.logo{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.lt{font-family:'Montserrat','Arial Black',system-ui,sans-serif;font-style:italic;text-transform:uppercase;white-space:nowrap;font-size:42px;font-weight:900;letter-spacing:-.01em;color:var(--acc);line-height:1.1}.ls{font-size:15px;color:var(--mut)}.av{width:96px;height:96px;border-radius:10px;background:var(--acc2);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:36px;flex:none;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
+.logo{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.lt{font-family:'Montserrat','Arial Black',system-ui,sans-serif;font-style:italic;text-transform:uppercase;white-space:nowrap;font-size:min(10vw,44px);font-weight:900;letter-spacing:-.01em;color:var(--acc);line-height:1.1}.lt2{font-family:'Montserrat','Arial Black',system-ui,sans-serif;font-style:italic;text-transform:uppercase;white-space:nowrap;font-size:min(6.2vw,26px);font-weight:900;letter-spacing:.03em;color:var(--mut);line-height:1.1;margin-top:3px}.ls{font-size:15px;color:var(--mut)}.av{width:96px;height:96px;border-radius:10px;background:var(--acc2);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:36px;flex:none;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
 h2{font-size:16px;margin:18px 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
 button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 12px;cursor:pointer}
@@ -36,7 +40,7 @@ label.chk input{width:20px;height:20px}
 </style>
 </head>
 <body>
-<div class="logo" role="img" aria-label="Phase 10 puan defteri"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 34)"><rect x="-15" y="-22" width="30" height="42" rx="5" transform="rotate(-18)" style="fill:#b9c48a;stroke:var(--bg);stroke-width:2"/><rect x="-15" y="-22" width="30" height="42" rx="5" transform="rotate(18)" style="fill:#8a9c47;stroke:var(--bg);stroke-width:2"/><rect x="-15" y="-22" width="30" height="42" rx="5" style="fill:var(--acc);stroke:var(--bg);stroke-width:2"/><text x="0" y="7" text-anchor="middle" font-size="21" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">10</text></g></svg><div><div class="lt" style="color:var(--ink);text-shadow:3px 3px 0 var(--acc2)">Phase <span style="color:var(--acc)">10</span></div><div class="ls">Puan defteri</div></div></div>
+<div class="logo" role="img" aria-label="10 Aşama Puan Defteri"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 34)"><rect x="-15" y="-22" width="30" height="42" rx="5" transform="rotate(-18)" style="fill:#b9c48a;stroke:var(--bg);stroke-width:2"/><rect x="-15" y="-22" width="30" height="42" rx="5" transform="rotate(18)" style="fill:#8a9c47;stroke:var(--bg);stroke-width:2"/><rect x="-15" y="-22" width="30" height="42" rx="5" style="fill:var(--acc);stroke:var(--bg);stroke-width:2"/><text x="0" y="7" text-anchor="middle" font-size="21" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">10</text></g></svg><div><div class="lt" style="color:var(--ink);text-shadow:3px 3px 0 var(--acc2)">10 <span style="color:var(--acc)">Aşama</span></div><div class="lt2">Puan Defteri</div></div></div>
 <div id="app"></div>
 <input type="file" id="fcam" accept="image/*" capture="user" style="display:none" onchange="pickPhoto(pi,this)">
 <input type="file" id="fgal" accept="image/*" style="display:none" onchange="pickPhoto(pi,this)">
@@ -146,6 +150,7 @@ function newGame(keep){
   resetDraft();save();render();
 }
 resetDraft();render();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
 </html>
